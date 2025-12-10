@@ -1,0 +1,13 @@
+This is a sample text file for testing Task 26.
+India is a huge country. India has 29 states.
+Indians are nice people.
+It has a nice climate, and many beautiful places.
+The population is over 1.4 billion.
+This file contains words like sample, text, testing, country, states, people, climate, beautiful, places.
+Some words repeat: India, nice.
+Numbers like 26, 29, 1.4 should be ignored.
+Short words like 'is', 'a', 'it' should be ignored.
+Punctuation like commas and periods should be handled correctly.
+This is another test sentence.
+Another sentence with the word another.
+Let's see if another is counted twice.

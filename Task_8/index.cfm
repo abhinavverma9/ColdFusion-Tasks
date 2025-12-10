@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 8: Persistent Structure with Updates</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"] { padding: 8px; width: 300px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Structure Key-Value Store</h2>
+
+    <cfif NOT structKeyExists(session, "myStruct")>
+        <cfset session.myStruct = structNew()>
+    </cfif>
+
+    <cfif structKeyExists(form, "submit")>
+        <cfif len(trim(form.textBox1)) AND len(trim(form.textBox2))>
+            <cfset session.myStruct[trim(form.textBox1)] = trim(form.textBox2)>
+        </cfif>
+    </cfif>
+
+    <form method="post" action="index.cfm">
+        <div class="form-group">
+            <label for="textBox1">Key:</label>
+            <input type="text" id="textBox1" name="textBox1" required>
+        </div>
+        <div class="form-group">
+            <label for="textBox2">Value:</label>
+            <input type="text" id="textBox2" name="textBox2" required>
+        </div>
+        <button type="submit" name="submit">Submit</button>
+    </form>
+
+    <div class="result">
+        <h3>Structure Dump:</h3>
+        <cfdump var="#session.myStruct#">
+    </div>
+
+</body>
+</html>

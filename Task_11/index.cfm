@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 11: Multiply Function</title>
+</head>
+<body>
+    <h2>Multiply Function Variable Arguments</h2>
+
+    <cfscript>
+        public numeric function multiply() {
+            var result = 1;
+            for (var i = 1; i <= ArrayLen(arguments); i++) {
+                result = result * arguments[i];
+            }
+            return result;
+        }
+    </cfscript>
+
+    <h3>Test 1: multiply(1, 2)</h3>
+    <cfset res = multiply(1, 2)>
+    <cfdump var="#res#">
+    <br><br>
+
+    <h3>Test 2: multiply(1, 2, 3)</h3>
+    <cfset res = multiply(1, 2, 3)>
+    <cfdump var="#res#">
+    <br><br>
+
+    <h3>Test 3: multiply(1, 2, 3, 4)</h3>
+    <cfset res = multiply(1, 2, 3, 4)>
+    <cfdump var="#res#">
+    <br><br>
+
+</body>
+</html>
