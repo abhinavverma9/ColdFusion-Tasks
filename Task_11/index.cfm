@@ -6,15 +6,15 @@
 <body>
     <h2>Multiply Function Variable Arguments</h2>
 
-    <cfscript>
-        public numeric function multiply() {
-            var result = 1;
-            for (var i = 1; i <= ArrayLen(arguments); i++) {
-                result = result * arguments[i];
-            }
-            return result;
-        }
-    </cfscript>
+    <cffunction name="multiply" access="public" returntype="numeric" output="false">
+        <cfset var result = 1>
+
+        <cfloop from="1" to="#ArrayLen(arguments)#" index="i">
+            <cfset result = result * arguments[i]>
+        </cfloop>
+
+        <cfreturn result>
+    </cffunction>
 
     <h3>Test 1: multiply(1, 2)</h3>
     <cfset res = multiply(1, 2)>
