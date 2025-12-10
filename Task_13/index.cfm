@@ -2,12 +2,7 @@
 <html>
 <head>
     <title>Task 13 - Keyword Highlight</title>
-    <style>
-        .highlight {
-            background-color: yellow;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h2>Keyword Search</h2>

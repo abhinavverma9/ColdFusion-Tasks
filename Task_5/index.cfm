@@ -2,15 +2,7 @@
 <html>
 <head>
     <title>Task 5: Age Calculator</title>
-    <style>
-        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; }
-        input[type="date"] { padding: 8px; }
-        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #0056b3; }
-        .result { margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-radius: 5px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 

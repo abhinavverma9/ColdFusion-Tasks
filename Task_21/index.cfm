@@ -2,15 +2,7 @@
 <html>
 <head>
     <title>Task 21 - Birthday Wishes</title>
-    <style>
-        body { font-family: sans-serif; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; }
-        .success { color: green; font-weight: bold; }
-        .error { color: red; font-weight: bold; }
-        textarea { width: 300px; height: 100px; }
-        input[type="text"], input[type="email"] { width: 300px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h2>Send Birthday Wishes</h2>

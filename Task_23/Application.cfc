@@ -13,9 +13,9 @@ component {
     this.datasources["cf_task23"] = {
         driver: "Other",
         class: "org.postgresql.Driver",
-        url: "",
+        url: "jdbc:postgresql://db.mlgeoalrucfodcxvprls.supabase.co:5432/postgres",
         username: "postgres",
-        password: ""
+        password: "KDVMq1nZ8XJ2gXK9"
     };
 
     this.datasource = "cf_task23";

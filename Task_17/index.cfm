@@ -2,11 +2,7 @@
 <html>
 <head>
     <title>Task 17 - Odd/Even Colors</title>
-    <style>
-        .blue { color: blue; }
-        .green { color: green; }
-        .number-list { font-size: 18px; margin-top: 10px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
     <script>
         function validateForm() {
             var inputField = document.getElementById("limitInput");

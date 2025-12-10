@@ -2,11 +2,7 @@
 <html>
 <head>
     <title>Initialize Database</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; }
-        .success { color: green; background: #e6fffa; padding: 10px; border: 1px solid #b2f5ea; }
-        .error { color: red; background: #fff5f5; padding: 10px; border: 1px solid #feb2b2; }
-    </style>
+    <link rel="stylesheet" href="css/init_style.css">
 </head>
 <body>
     <h2>Database Initialization</h2>

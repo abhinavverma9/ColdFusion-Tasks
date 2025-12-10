@@ -1,0 +1,14 @@
+.error {
+  color: red;
+}
+.success {
+  color: green;
+  font-weight: bold;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+}

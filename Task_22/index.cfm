@@ -2,12 +2,7 @@
 <html>
 <head>
     <title>Task 22 - JSON to Table</title>
-    <style>
-        body { font-family: sans-serif; }
-        table { border-collapse: collapse; width: 50%; margin-top: 20px; }
-        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
-        th { background-color: #f2f2f2; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h2>JSON Data in Table Format</h2>

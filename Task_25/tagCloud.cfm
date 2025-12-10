@@ -2,23 +2,7 @@
 <html>
 <head>
     <title>Task 25: Tag Cloud</title>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        .container { max-width: 800px; margin: 0 auto; }
-        .list-view { margin-top: 20px; }
-        .tag-cloud { 
-            margin-top: 40px; 
-            padding: 20px; 
-            border: 1px solid #ddd; 
-            background-color: #f9f9f9; 
-            text-align: center;
-            line-height: 1.8;
-        }
-        .tag { margin: 5px; display: inline-block; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-    </style>
+    <link rel="stylesheet" href="css/cloud_style.css">
 </head>
 <body>
     <div class="container">

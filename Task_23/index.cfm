@@ -2,61 +2,7 @@
 <html>
 <head>
     <title>Employment Application</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #ffffff;
-            color: #333;
-            margin: 20px;
-        }
-        h1 { font-size: 24px; margin-bottom: 5px; color: #000; font-weight: normal; }
-        .subtitle { font-size: 14px; color: #666; margin-bottom: 20px; }
-        .form-section { margin-bottom: 15px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
-        .required { color: red; }
-        
-        input[type="text"], select, input[type="file"] {
-            padding: 5px;
-            border: 1px solid #ccc;
-            font-size: 14px;
-        }
-        
-        /* Custom layout for specific fields */
-        .date-inputs input { width: 40px; text-align: center; }
-        .date-inputs span { font-size: 12px; color: #666; display: inline-block; width: 40px; text-align: center; }
-        .calendar-icon { width: 20px; vertical-align: middle; }
-
-        .salary-inputs input { width: 100px; text-align: right; }
-        
-        .name-inputs input { width: 140px; }
-        .phone-inputs input { width: 50px; text-align: center; }
-        
-        .sub-label {
-            font-size: 11px;
-            color: #666;
-            display: block;
-            margin-top: 2px;
-        }
-
-        .radio-group label { font-weight: normal; display: inline; margin-right: 15px; }
-        
-        hr { border: 0; border-top: 1px dotted #ccc; margin: 20px 0; }
-
-        .submit-btn {
-            background-color: #e0e0e0;
-            border: 1px solid #999;
-            padding: 5px 15px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .submit-btn:hover { background-color: #d0d0d0; }
-
-        .error-message { color: red; font-size: 12px; display: none; }
-        
-        .alert-success { color: green; font-weight: bold; margin-bottom: 10px; }
-        .alert-error { color: red; font-weight: bold; margin-bottom: 10px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
     <script>
         function validateForm(event) {
             let isValid = true;
@@ -267,7 +213,7 @@
 
         <div class="form-section">
             <label>Email Address <span class="required">*</span></label>
-            <input type="text" name="email" id="email" style="width: 100%;">
+            <input type="text" name="email" id="email">
             <div id="email-error" class="error-message"></div>
         </div>
 

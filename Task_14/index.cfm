@@ -2,15 +2,7 @@
 <html>
 <head>
     <title>Task 14 - Image Upload</title>
-    <style>
-        body { font-family: sans-serif; }
-        .error { color: red; }
-        .success { color: green; }
-        .form-group { margin-bottom: 10px; }
-        label { display: inline-block; width: 100px; vertical-align: top;}
-        .image-list { margin-top: 20px; }
-        .image-item { margin-bottom: 10px; padding: 5px; border-bottom: 1px solid #ccc; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 

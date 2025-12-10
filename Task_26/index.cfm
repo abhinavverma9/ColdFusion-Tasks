@@ -2,15 +2,7 @@
 <html>
 <head>
     <title>Task 26: File to Database</title>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; }
-        input[type="file"] { margin-bottom: 20px; display: block; }
-        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #0056b3; }
-        .message { color: green; margin-bottom: 15px; }
-        .error { color: red; margin-bottom: 15px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">

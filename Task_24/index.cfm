@@ -3,16 +3,7 @@
 <head>
     <title>Task 24 - Subscribe</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        body { font-family: sans-serif; padding: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; }
-        input[type="text"], input[type="email"] { padding: 8px; width: 250px; }
-        button { padding: 8px 15px; cursor: pointer; }
-        #errorMsg { color: red; font-weight: bold; margin-left: 10px; }
-        #successMsg { color: green; font-weight: bold; display: none; }
-        #checkBtn { margin-left: 10px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h2>Subscribe Form</h2>

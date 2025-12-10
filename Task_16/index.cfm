@@ -2,12 +2,7 @@
 <html>
 <head>
     <title>Task 16 - 3x3 Grid Data</title>
-    <style>
-        pre {
-            font-family: monospace;
-            white-space: pre-wrap;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h2>Task 16: 3x3 Grid Data</h2>

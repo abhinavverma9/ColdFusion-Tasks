@@ -2,17 +2,7 @@
 <html>
 <head>
     <title>Task 7: Persistent Structure</title>
-    <style>
-        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; }
-        input[type="text"] { padding: 8px; width: 300px; }
-        button { padding: 10px 15px; background-color: #17a2b8; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #138496; }
-        .result { margin-top: 20px; padding: 15px; background-color: #d1ecf1; border-radius: 5px; }
-        .reset-btn { background-color: #dc3545; margin-left: 10px; text-decoration: none; padding: 10px 15px; color: white; display: inline-block; font-size: 13.33px; border-radius: 2px; }
-        .reset-btn:hover { background-color: #c82333; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 

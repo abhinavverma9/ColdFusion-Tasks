@@ -2,12 +2,7 @@
 <html>
 <head>
     <title>Task 20 - Captcha & Email Validation</title>
-    <style>
-        .error { color: red; }
-        .success { color: green; font-weight: bold; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <h2>Subscribe to Newsletter</h2>

@@ -2,14 +2,7 @@
 <html>
 <head>
     <title>Task 12: SQL Interaction</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; }
-        table { border-collapse: collapse; width: 100%; max-width: 600px; margin-bottom: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-        .result { margin-top: 20px; padding: 10px; background-color: #e9ecef; border-left: 5px solid #007bff; }
-        .error { color: red; }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
