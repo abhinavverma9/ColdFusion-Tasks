@@ -1,12 +1,12 @@
-<cfif NOT structKeyExists(session, "role") OR (session.role NEQ "admin" AND session.role NEQ "editor")>
+<cfset auth = new Auth()>
+<cfif NOT auth.hasRole(["admin","editor"])>
     <cflocation url="login.cfm" addtoken="false">
 </cfif>
 
+<cfset pageService = new PageService()>
+
 <cfif structKeyExists(url, "id") AND isNumeric(url.id)>
-    <cfquery>
-        DELETE FROM "page"
-        WHERE pageid = <cfqueryparam value="#url.id#" cfsqltype="cf_sql_integer">
-    </cfquery>
+    <cfset pageService.deletePage(url.id)>
 </cfif>
 
 <cflocation url="admin.cfm" addtoken="false">

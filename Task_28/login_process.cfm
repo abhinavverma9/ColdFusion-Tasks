@@ -1,16 +1,9 @@
-<cfquery name="qryUser">
-    SELECT userid, username, role
-    FROM "user"
-    WHERE username = <cfqueryparam value="#form.username#" cfsqltype="cf_sql_varchar">
-    AND pwd = <cfqueryparam value="#form.pwd#" cfsqltype="cf_sql_varchar">
-</cfquery>
+<cfset auth = new Auth()>
+<cfset loginResult = auth.login(form.username, form.pwd)>
 
-<cfif qryUser.recordCount EQ 1>
-    <cfset session.userid = qryUser.userid>
-    <cfset session.username = qryUser.username>
-    <cfset session.role = qryUser.role>
-
-    <cfif session.role EQ "admin" OR session.role EQ "editor">
+<cfif loginResult.success>
+    <cfset userRole = loginResult.user.role>
+    <cfif userRole EQ "admin" OR userRole EQ "editor">
         <cflocation url="admin.cfm" addtoken="false">
     <cfelse>
         <cflocation url="index.cfm" addtoken="false">

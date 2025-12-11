@@ -1,6 +1,9 @@
-<cfif NOT structKeyExists(session, "role") OR (session.role NEQ "admin" AND session.role NEQ "editor")>
+<cfset auth = new Auth()>
+<cfif NOT auth.hasRole(["admin","editor"])>
     <cflocation url="login.cfm" addtoken="false">
 </cfif>
+
+<cfset pageService = new PageService()>
 
 <cfset pageid = 0>
 <cfset pagename = "">
@@ -9,11 +12,7 @@
 
 <cfif structKeyExists(url, "id") AND isNumeric(url.id)>
     <cfset pageid = url.id>
-    <cfquery name="qryPage">
-        SELECT pagename, pagedescs
-        FROM "page"
-        WHERE pageid = <cfqueryparam value="#pageid#" cfsqltype="cf_sql_integer">
-    </cfquery>
+    <cfset qryPage = pageService.getPageById(pageid)>
     <cfif qryPage.recordCount EQ 1>
         <cfset pagename = qryPage.pagename>
         <cfset pagedescs = qryPage.pagedescs>
@@ -30,8 +29,9 @@
 </head>
 <body>
     <cfoutput>
+    <cfset currentUser = auth.getCurrentUser()>
     <h1>#formTitle#</h1>
-    <p>Welcome, #session.username# (#session.role#) | <a href="logout.cfm">Logout</a> | <a href="admin.cfm">Back to Admin</a></p>
+    <p>Welcome, #currentUser.username# (#currentUser.role#) | <a href="logout.cfm">Logout</a> | <a href="admin.cfm">Back to Admin</a></p>
 
     <form action="page_save.cfm" method="post">
         <input type="hidden" name="pageid" value="#pageid#">

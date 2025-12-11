@@ -4,14 +4,11 @@
     <title>View Page</title>
 </head>
 <body>
+    <cfset pageService = new PageService()>
     <cfparam name="url.id" default="0">
 
     <cfif isNumeric(url.id) AND url.id GT 0>
-        <cfquery name="qryPage">
-            SELECT pagename, pagedescs
-            FROM "page"
-            WHERE pageid = <cfqueryparam value="#url.id#" cfsqltype="cf_sql_integer">
-        </cfquery>
+        <cfset qryPage = pageService.getPageById(url.id)>
 
         <cfif qryPage.recordCount EQ 1>
             <h1><cfoutput>#qryPage.pagename#</cfoutput></h1>

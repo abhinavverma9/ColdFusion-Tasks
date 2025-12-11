@@ -4,13 +4,13 @@
     <title>Simple CMS</title>
 </head>
 <body>
+    <cfset pageService = new PageService()>
+    <cfset qryPages = pageService.listPagesForPublic()>
+
     <h1>Welcome to the Simple CMS</h1>
 
     <h3>Pages</h3>
     <ul>
-        <cfquery name="qryPages">
-            SELECT pageid, pagename FROM "page" ORDER BY pagename ASC
-        </cfquery>
         <cfoutput query="qryPages">
             <li><a href="page.cfm?id=#pageid#">#pagename#</a></li>
         </cfoutput>

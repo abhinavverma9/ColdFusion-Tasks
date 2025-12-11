@@ -1,6 +1,9 @@
-<cfif NOT structKeyExists(session, "role") OR (session.role NEQ "admin" AND session.role NEQ "editor")>
+<cfset auth = new Auth()>
+<cfif NOT auth.hasRole(["admin","editor"])>
     <cflocation url="login.cfm" addtoken="false">
 </cfif>
+
+<cfset pageService = new PageService()>
 
 <!DOCTYPE html>
 <html>
@@ -8,16 +11,15 @@
     <title>Admin Panel</title>
 </head>
 <body>
+    <cfset currentUser = auth.getCurrentUser()>
     <h1>Admin Panel</h1>
-    <p>Welcome, <cfoutput>#session.username# (#session.role#)</cfoutput> | <a href="logout.cfm">Logout</a> | <a href="index.cfm" target="_blank">View Site</a></p>
+    <p>Welcome, <cfoutput>#currentUser.username# (#currentUser.role#)</cfoutput> | <a href="logout.cfm">Logout</a> | <a href="index.cfm" target="_blank">View Site</a></p>
 
     <h3>Pages</h3>
     <a href="page_form.cfm">Add New Page</a>
     <br><br>
 
-    <cfquery name="qryPages">
-        SELECT pageid, pagename, pagedescs FROM "page" ORDER BY pageid DESC
-    </cfquery>
+    <cfset qryPages = pageService.listPages()>
 
     <table border="1" cellpadding="5" cellspacing="0">
         <thead>
