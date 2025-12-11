@@ -9,12 +9,10 @@
     <cfparam name="errorMessage" default="">
 
     <cfif structKeyExists(form, "submitLogin")>
-        <cfif form.username eq "admin" AND form.password eq "admin">
-            <cfset session.isLoggedIn = true>
-            <cfset session.username = form.username>
+        <cfif application.objAuth.login(form.username, form.password)>
             <cflocation url="welcome.cfm" addtoken="false">
         <cfelse>
-            <cfset errorMessage = "Invalid username or password. Try admin/admin.">
+            <cfset errorMessage = "Invalid username or password.">
         </cfif>
     </cfif>
 

@@ -8,11 +8,8 @@
 <body>
     <h2>Subscribe Form</h2>
     
-    <cfset sub = new Subscribe()>
-    <cfset sub.initDB()>
-
     <cfif structKeyExists(form, "submit")>
-        <cfset result = sub.addSubscriber(form.firstName, form.email)>
+        <cfset result = application.objSubscribe.addSubscriber(form.firstName, form.email)>
         <cfif result>
             <p style="color:green; font-weight:bold;">Subscribed successfully!</p>
         <cfelse>

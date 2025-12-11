@@ -23,35 +23,23 @@
                 
                 <cffile action="delete" file="#uploadedFilePath#">
                 
-                <cfset tagProcessor = new tagCloud()>
-                <cfset processedData = tagProcessor.processText(fileContent)>
+                <cfset processedData = application.objTagCloud.processText(fileContent)>
                 
-                <cftransaction>
-                    <cfloop array="#processedData.words#" index="word">
-                        <cftry>
-                            <cfquery datasource="cf_task26">
-                                INSERT INTO tags (word) VALUES (<cfqueryparam value="#word#" cfsqltype="cf_sql_varchar">)
-                            </cfquery>
-                        <cfcatch type="any">
-                            <cfthrow message="Error inserting word '#word#': #cfcatch.message#" detail="#cfcatch.detail#">
-                        </cfcatch>
-                        </cftry>
-                    </cfloop>
-                </cftransaction>
-                
-                <div class="message">
-                    Success! Processed file and added <cfoutput>#arrayLen(processedData.words)#</cfoutput> words.
-                </div>
-                
+                <cfif arrayLen(processedData.words) GT 0>
+                    <cfset application.objTagCloud.saveWords(processedData.words)>
+                    <div class="message">
+                        Success! Processed file and added <cfoutput>#arrayLen(processedData.words)#</cfoutput> words.
+                    </div>
+                <cfelse>
+                    <div class="message">
+                        No words found to process or save from the uploaded file.
+                    </div>
+                </cfif>
             <cfcatch type="any">
                  <div class="error">
                     <h3>Error Occurred</h3>
                     <p><strong>Message:</strong> <cfoutput>#cfcatch.message#</cfoutput></p>
-                    <p><strong>Detail:</strong> <cfoutput>#cfcatch.detail#</cfoutput></p>
-                    <cfif structKeyExists(cfcatch, "sql")>
-                        <p><strong>SQL:</strong> <cfoutput>#cfcatch.sql#</cfoutput></p>
-                    </cfif>
-                </div>
+                 </div>
             </cfcatch>
             </cftry>
             

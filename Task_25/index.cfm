@@ -10,20 +10,18 @@
         
         <cfif structKeyExists(form, "submitText")>
             <!--- Process the form --->
-            <cfset tagProcessor = new tagCloud()>
-            <cfset processedData = tagProcessor.processText(form.userText)>
+            <cfset processedData = application.objTagCloud.processText(form.userText)>
             
-            <cftransaction>
-                <cfloop array="#processedData.words#" index="word">
-                    <cfquery>
-                        INSERT INTO tags (word) VALUES (<cfqueryparam value="#word#" cfsqltype="cf_sql_varchar">)
-                    </cfquery>
-                </cfloop>
-            </cftransaction>
-            
-            <div class="message">
-                Success! Processed <cfoutput>#arrayLen(processedData.words)#</cfoutput> words.
-            </div>
+            <cfif arrayLen(processedData.words) GT 0>
+                <cfset application.objTagCloud.saveWords(processedData.words)>
+                <div class="message">
+                    Success! Processed <cfoutput>#arrayLen(processedData.words)#</cfoutput> words.
+                </div>
+            <cfelse>
+                <div class="message">
+                    No words found to process or save.
+                </div>
+            </cfif>
         </cfif>
 
         <form method="post" action="index.cfm">

@@ -15,20 +15,8 @@
     </form>
 
     <cfif structKeyExists(form, "rowNum") AND isNumeric(form.rowNum)>
-        <cftry>
-            <cfquery name="getAllEmployees">
-                SELECT FirstName, LastName FROM EmployeeNames
-            </cfquery>
-            <cfcatch type="database">
-                <div class="error">
-                    <strong>Error:</strong> Could not query database. Please ensure the datasource "cf_tasks" exists and the table "EmployeeNames" is created.
-                    <br>SQL Script provided in <code>setup.sql</code>.
-                    <br>Details: #cfcatch.message#
-                </div>
-                <cfabort>
-            </cfcatch>
-        </cftry>
-
+        <cfset getAllEmployees = application.objEmployeeService.getAllEmployees()>
+        
         <h3>Employee Data (Total: <cfoutput>#getAllEmployees.recordCount#</cfoutput>)</h3>
         <table>
             <thead>
@@ -51,14 +39,15 @@
 
         <cfset n = numberFormat(form.rowNum, "0")>
         
-        <cfif n LT 10 AND n GT 0>
+        <cfif n LT 10 AND n GT 0 AND getAllEmployees.recordCount GTE n>
             <div class="result">
                 <strong>Result for Row #n#:</strong><br>
-                First Name: <cfoutput>#getAllEmployees.FirstName[n]#</cfoutput>
+                First Name: <cfoutput>#getAllEmployees.FirstName[n]#</cfoutput><br>
+                Last Name: <cfoutput>#getAllEmployees.LastName[n]#</cfoutput>
             </div>
         <cfelse>
             <div class="error">
-                Please enter a number between 1 and 9 (less than 10).
+                Please enter a number between 1 and <cfoutput>#getAllEmployees.recordCount#</cfoutput> (or 9 if less data).
             </div>
         </cfif>
     </cfif>

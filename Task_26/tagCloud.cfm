@@ -9,13 +9,7 @@
         <h1>Word Statistics & Tag Cloud</h1>
         <p><a href="index.cfm">&larr; Back to Input</a></p>
 
-        <cfquery name="wordStats">
-            SELECT word, COUNT(*) as wordCount
-            FROM tags
-            WHERE LENGTH(word) >= 3
-            GROUP BY word
-            ORDER BY wordCount DESC, LENGTH(word) DESC, word ASC
-        </cfquery>
+        <cfset wordStats = application.objTagCloud.getWordStats()>
 
         <h2>Word List (Task 2)</h2>
         <div class="list-view">
